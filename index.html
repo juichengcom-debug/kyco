@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>八字財位分析｜中岳堂x芮晟室內設計</title>
+
+<style>
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial, sans-serif;
+  background:#f3ebe5;
+  margin:0;
+}
+.container{
+  max-width:520px;
+  margin:40px auto;
+  background:#fff;
+  border-radius:16px;
+  padding:22px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+h1{
+  text-align:center;
+  font-size:22px;
+}
+.sub{
+  text-align:center;
+  font-size:13px;
+  color:#777;
+  margin-bottom:10px;
+}
+input,select,button{
+  width:100%;
+  padding:12px;
+  margin-top:8px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  font-size:16px; /* 防止 iOS 放大 */
+}
+button{
+  background:#6d4c41;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+}
+.result{
+  margin-top:20px;
+  background:#faf7f4;
+  padding:15px;
+  border-radius:12px;
+}
+.tag{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:8px;
+  font-size:14px;
+  margin-left:5px;
+}
+.cta{
+  margin-top:20px;
+  padding:15px;
+  background:#fff8f2;
+  border:1px solid #e0cfc2;
+  border-radius:12px;
+  text-align:center;
+}
+.cta h3{
+  margin:0 0 8px;
+}
+.cta button{
+  margin-top:10px;
+  background:#2e7d32;
+}
+.footer{
+  text-align:center;
+  font-size:12px;
+  margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>八字財位分析｜中岳堂x芮晟室內設計</h1>
+<div class="sub">分析你的財位方向</div>
+
+<label>出生日期</label>
+<input type="date" id="date">
+
+<label>性別</label>
+<select id="gender">
+<option>男</option>
+<option>女</option>
+</select>
+
+<button onclick="calculate()">財位分析</button>
+
+<div id="result" class="result" style="display:none"></div>
+
+<!-- 轉單區 -->
+<div id="cta" class="cta" style="display:none">
+  <h3>想知道你的完整財位規劃？</h3>
+  <div>包含：室內設計、風水佈局、運勢調理</div>
+  <button onclick="goLine()">👉 加 LINE 與我們聯繫</button>
+</div>
+
+<div class="footer">
+版權所有 © 芮晟設計事務所 ｜
+<a href="https://www.kycodesign.com" target="_blank">www.kycodesign.com</a>
+</div>
+</div>
+
+<script>
+const STEM_ELEMENT = {
+甲:"木",乙:"木",丙:"火",丁:"火",
+戊:"土",己:"土",庚:"金",辛:"金",
+壬:"水",癸:"水"
+};
+
+const WEALTH_ELEMENT = {
+木:"土",火:"金",土:"水",金:"木",水:"火"
+};
+
+const ELEMENT_COLOR = {
+木:"#2e7d32",火:"#d32f2f",土:"#6d4c41",金:"#9e9e9e",水:"#1565c0"
+};
+
+const WEALTH_ADVICE = {
+木:{
+position:"東",
+advice:[
+"擺放綠色植物（發財樹、黃金葛、龜背芋）",
+"選用木質家具或自然木紋材質",
+"搭配綠色系軟裝（窗簾、抱枕、地毯）",
+"保持空間通風與採光，避免陰暗",
+"避免過多金屬元素，以免剋木",
+"可擺放書櫃或文化氣息物件提升氣場",
+"東方區域保持整潔，避免堆放雜物"
+]
+},
+火:{
+position:"南",
+advice:[
+"使用暖色燈光（黃光、間接照明）",
+"搭配紅色、紫色、橘色系裝飾",
+"加入三角形或尖形設計元素",
+"適度使用蠟燭或燈具增加火能量",
+"避免過多水元素（魚缸、流水）",
+"保持空間明亮、開闊，避免壓迫",
+"南方牆面可用藝術畫作提升氣勢"
+]
+},
+土:{
+position:"東北 / 西南",
+advice:[
+"擺放陶瓷、石材、水晶類擺飾",
+"使用米色、咖啡色、土色系配色",
+"選擇方形、穩重感強的家具",
+"可擺放天然礦石或水晶提升能量",
+"避免過多綠色植物（木剋土）",
+"保持空間整齊，避免雜亂影響穩定",
+"地面材質可用石材或地磚強化土氣"
+]
+},
+金:{
+position:"西",
+advice:[
+"擺放金屬材質擺設（銅、金、不鏽鋼）",
+"使用白色、金色、銀色系設計",
+"選擇圓形或弧形元素",
+"可放招財擺件（聚寶盆、金屬藝品）",
+"保持空間整潔有序，避免雜亂",
+"避免過多火元素（紅色、強光）",
+"西方區域適合展示精品或收藏品"
+]
+},
+水:{
+position:"北",
+advice:[
+"擺放魚缸或流動水景（注意清潔）",
+"使用藍色、黑色系軟裝",
+"選擇玻璃、鏡面等材質",
+"加入波浪型或流線型設計",
+"避免過多土元素（陶瓷、石材）",
+"保持水質乾淨，避免濁水影響運勢",
+"北方空間可設計為沉靜、思考區域"
+]
+}
+};
+
+const stems = Object.keys(STEM_ELEMENT);
+const baseDate = new Date(1900,0,1); // ✅ iOS 修正
+
+function parseDate(value){
+  const parts = value.split("-");
+  return new Date(parts[0], parts[1]-1, parts[2]); // ✅ iPhone 安全
+}
+
+function calculateDayStem(date){
+  const diff = Math.floor((date - baseDate)/86400000);
+  return stems[(diff%10+10)%10];
+}
+
+function tag(text,element){
+  const color = ELEMENT_COLOR[element];
+  return `<span class="tag" style="color:${color};background:${color}22">${text}</span>`;
+}
+
+function calculate(){
+  const dateValue = document.getElementById("date").value;
+  if(!dateValue) return alert("請選擇日期");
+
+  const date = parseDate(dateValue); // ✅ 修正
+  const dayStem = calculateDayStem(date);
+  const element = STEM_ELEMENT[dayStem];
+  const wealthElement = WEALTH_ELEMENT[element];
+  const advice = WEALTH_ADVICE[wealthElement];
+
+  const html = `
+  <div>日主： ${tag(dayStem,element)}</div>
+  <div>五行： ${tag(element,element)}</div>
+  <div>財位五行： ${tag(wealthElement,wealthElement)}</div>
+  <div>財位方向： ${tag(advice.position,wealthElement)}</div>
+  <div style="margin-top:10px">
+    佈置建議：
+    <ul>
+      ${advice.advice.map(i=>`<li>${i}</li>`).join("")}
+    </ul>
+  </div>`;
+
+  document.getElementById("result").innerHTML = html;
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("cta").style.display = "block";
+}
+
+function goLine(){
+  window.location.href="https://line.me/ti/p/KtvBJbnjNB"; // ✅ iOS 穩定
+}
+</script>
+
+</body>
+</html>
